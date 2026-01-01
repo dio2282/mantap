@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture Battle: Kacoins vs DioGems</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <nav class="navbar">
+        <div class="logo">Kacoins<span class="vs">VS</span>DioGems</div>
+        <div class="nav-links">
+            <a href="#overview" class="active">Overview</a>
+            <a href="#matrix">Matrix</a>
+            <a href="#simulation">Simulasi</a>
+            <a href="#verdict">Verdict</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="badge">TECHNICAL REPORT</span>
+            <h1>Minecraft Plugin Architecture <br><span class="gradient-text">Showdown</span></h1>
+            <p>Analisis mendalam dan kritis antara pendekatan <strong>HTTP API</strong> (Kacoins) vs <strong>Plugin Messaging</strong> (DioGems) untuk sistem ekonomi lintas server.</p>
+            <div class="hero-buttons">
+                <a href="#simulation" class="btn btn-primary">Lihat Simulasi Kasus</a>
+                <a href="#matrix" class="btn btn-outline">Baca Analisis</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Overview Section -->
+        <section id="overview" class="section">
+            <h2 class="section-title">The Contenders</h2>
+            <div class="cards-grid">
+                <div class="card kacoins-card">
+                    <div class="card-icon"><i data-lucide="globe"></i></div>
+                    <h3>Kacoins (Current)</h3>
+                    <div class="tech-stack">
+                        <span>HTTP REST</span>
+                        <span>Multi-Threaded</span>
+                        <span>Standalone</span>
+                    </div>
+                    <p>Menggunakan embedded HTTP server untuk komunikasi langsung antar backend tanpa perantara player.</p>
+                    <ul class="pros-cons">
+                        <li class="pro">✅ Reliable & Atomic</li>
+                        <li class="pro">✅ Works without Players</li>
+                        <li class="con">❌ HTTP Overhead (~50ms)</li>
+                    </ul>
+                </div>
+                
+                <div class="icon-vs">VS</div>
+
+                <div class="card diogems-card">
+                    <div class="card-icon"><i data-lucide="zap"></i></div>
+                    <h3>DioGems (Proposal)</h3>
+                    <div class="tech-stack">
+                        <span>Plugin Messaging</span>
+                        <span>Velocity Proxy</span>
+                        <span>Event Driven</span>
+                    </div>
+                    <p>Menggunakan channel byte stream native Minecraft via Proxy (Velocity) untuk transfer data ultra-cepat.</p>
+                    <ul class="pros-cons">
+                        <li class="pro">✅ Ultra Low Latency (~5ms)</li>
+                        <li class="pro">✅ No External Port</li>
+                        <li class="con">❌ Butuh Player Online</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Matrix Section -->
+        <section id="matrix" class="section">
+            <h2 class="section-title">Deep Dive Analysis</h2>
+            <div class="matrix-container">
+                <div class="matrix-header">
+                    <div>Aspek</div>
+                    <div>Kacoins (API)</div>
+                    <div>DioGems (Messaging)</div>
+                </div>
+                
+                <div class="matrix-row">
+                    <div class="matrix-label"><i data-lucide="activity"></i> Kecepatan & Latency</div>
+                    <div class="matrix-cell">~50ms (HTTP Overhead)</div>
+                    <div class="matrix-cell winner">~5ms (Native Protocol) 🏆</div>
+                </div>
+
+                <div class="matrix-row">
+                    <div class="matrix-label"><i data-lucide="shield-check"></i> Reliability</div>
+                    <div class="matrix-cell winner">High (Retry + Error Handling) 🏆</div>
+                    <div class="matrix-cell">Medium (Silent Drop Risk)</div>
+                </div>
+
+                <div class="matrix-row">
+                    <div class="matrix-label"><i data-lucide="users"></i> Player Dependency</div>
+                    <div class="matrix-cell winner">None (Bisa Sync Kapanpun) 🏆</div>
+                    <div class="matrix-cell warning">Critical (Butuh Player Online)</div>
+                </div>
+
+                <div class="matrix-row">
+                    <div class="matrix-label"><i data-lucide="lock"></i> Security</div>
+                    <div class="matrix-cell winner">Secret Key + IP Whitelist 🏆</div>
+                    <div class="matrix-cell warning">Channel Name Only (Spoofable without check)</div>
+                </div>
+
+                <div class="matrix-row">
+                    <div class="matrix-label"><i data-lucide="settings"></i> Complexity</div>
+                    <div class="matrix-cell warning">High (Web Server Management)</div>
+                    <div class="matrix-cell winner">Low (Built-in API) 🏆</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Simulation Section -->
+        <section id="simulation" class="section">
+            <h2 class="section-title">Case Study Simulation</h2>
+            <p class="subtitle">Lihat apa yang terjadi dalam skenario kritis. Klik tombol untuk menjalankan simulasi.</p>
+            
+            <div class="simulation-controls">
+                <button class="sim-btn active" data-scenario="buy">Normal Buy</button>
+                <button class="sim-btn" data-scenario="offline">Master Down</button>
+                <button class="sim-btn" data-scenario="race">Double Spend (Race Condition)</button>
+            </div>
+
+            <div class="sim-stage">
+                <!-- Visual Nodes -->
+                <div class="node" id="backend">
+                    <div class="node-icon"><i data-lucide="server"></i></div>
+                    <span>Backend Server</span>
+                    <div class="status-indicator"></div>
+                </div>
+
+                <div class="connection-line">
+                    <div class="packet" id="packet-1"></div>
+                </div>
+
+                <div class="node" id="proxy">
+                    <div class="node-icon"><i data-lucide="layers"></i></div>
+                    <span>Velocity Proxy</span>
+                    <small>(DioGems Only)</small>
+                </div>
+
+                <div class="connection-line">
+                    <div class="packet" id="packet-2"></div>
+                </div>
+
+                <div class="node" id="master">
+                    <div class="node-icon"><i data-lucide="database"></i></div>
+                    <span>Master DB</span>
+                    <div class="status-indicator"></div>
+                </div>
+            </div>
+
+            <div class="sim-log">
+                <div class="log-header">System Logs</div>
+                <div id="log-output">
+                    <div class="log-line text-muted">Select a scenario to start simulation...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Critical Issues Section -->
+        <section id="issues" class="section">
+            <h2 class="section-title">Critical Vulnerabilities</h2>
+            <div class="issues-grid">
+                <div class="issue-card danger">
+                    <div class="issue-header">
+                        <i data-lucide="alert-triangle"></i>
+                        <h3>DioGems: Data Loss Risk</h3>
+                    </div>
+                    <p>Jika Master server restart saat request pembelian dikirim via Messaging, pesan akan <strong>hilang selamanya</strong> tanpa error balik ke Backend. Player kehilangan gems tapi tidak dapat item.</p>
+                </div>
+
+                <div class="issue-card warning">
+                    <div class="issue-header">
+                        <i data-lucide="alert-circle"></i>
+                        <h3>Kacoins: HTTP Overhead</h3>
+                    </div>
+                    <p>Untuk penggunaan berat (ribuan request/detik), HTTP handshake overhead bisa membebani CPU Master server jika tidak menggunakan persistent connection (Keep-Alive).</p>
+                </div>
+                
+                <div class="issue-card danger">
+                    <div class="issue-header">
+                        <i data-lucide="skull"></i>
+                        <h3>DioGems: Empty Server Fail</h3>
+                    </div>
+                    <p>Command global/admin yang perlu dijalankan di server kosong (0 player) <strong>TIDAK BISA JALAN</strong> karena tidak ada player carrier untuk messaging packet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verdict Section -->
+        <section id="verdict" class="section">
+            <h2 class="section-title">Final Verdict</h2>
+            <div class="verdict-card">
+                <div class="winner-badge">WINNER: HYBRID APPROACH</div>
+                <h3>Jangan Pilih Satu, Gunakan Keduanya!</h3>
+                <p>Berdasarkan analisis mendalam, arsitektur terbaik untuk skala besar adalah gabungan:</p>
+                
+                <div class="recommendation-list">
+                    <div class="rec-item">
+                        <span class="rec-icon">🌐</span>
+                        <div class="rec-text">
+                            <strong>Gunakan Kacoins (API)</strong> untuk transaksi finansial (Buy/Sell/Trade) karena butuh <span class="highlight">Reliability</span> & <span class="warning-text">Atomicity</span>.
+                        </div>
+                    </div>
+                    <div class="rec-item">
+                        <span class="rec-icon">⚡</span>
+                        <div class="rec-text">
+                            <strong>Gunakan DioGems (Messaging)</strong> hanya untuk notifikasi real-time & update cache instan ke client server.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="final-score">
+                    <div class="score-box">
+                        <span class="score-label">Kacoins Score</span>
+                        <span class="score-val">8.5/10</span>
+                        <small>Reliable but slower</small>
+                    </div>
+                    <div class="score-divider"></div>
+                    <div class="score-box">
+                        <span class="score-label">DioGems Score</span>
+                        <span class="score-val">7.0/10</span>
+                        <small>Fast but risky</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Generated by <strong>Antigravity</strong> for <strong>KalWi Development Team</strong></p>
+            <p class="timestamp">Analysis Date: 2026-01-01</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
